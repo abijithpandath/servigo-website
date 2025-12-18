@@ -33,23 +33,14 @@ import {
 
 
 // --- LOGO COMPONENT ---
-const Logo = ({ className = "", textClassName = "text-gray-900" }) => {
-  const [imgError, setImgError] = useState(false);
-
+const Logo = ({ className = "", textClassName = "text-gray-900", animated = false, textSize = "text-4xl md:text-5xl" }) => {
   return (
-    <div className={`flex items-center h-full ${className}`}>
-      {!imgError ? (
-        <img
-          src="/servigo-logo.png"
-          alt="ServiGo"
-          className="h-full w-auto object-contain object-center scale-150 px-2"
-          onError={() => setImgError(true)}
-        />
-      ) : (
-        <span className={`text-4xl font-extrabold tracking-tight ${textClassName}`}>
-          ServiGo
-        </span>
-      )}
+    <div className={`flex items-center justify-center h-full ${animated ? 'logo-animated' : ''} ${className}`}>
+      <img
+        src="/servigo-logo.png"
+        alt="ServiGo"
+        className="h-full w-auto object-contain object-center px-1"
+      />
     </div>
   );
 };
@@ -146,29 +137,40 @@ const ServiGoLanding = () => {
     <div className={`font-sans transition-colors duration-300 ${darkMode ? 'dark bg-gray-950 text-gray-100' : 'bg-white text-gray-800'}`}>
       
       {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${darkMode ? 'bg-black/80 border-b border-white/10 backdrop-blur-md' : 'bg-white/90 border-b border-gray-100 backdrop-blur-md'}`}>
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${darkMode ? 'bg-black/30 border-b border-white/15 backdrop-blur-xl shadow-lg shadow-black/5' : 'bg-white/25 border-b border-white/40 backdrop-blur-xl shadow-lg shadow-black/5'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center">
           <div className="flex justify-between items-center w-full h-full">
             
             {/* Logo Section */}
-            <Logo textClassName={darkMode ? 'text-white' : 'text-gray-900'} className="" />
+            <Logo textClassName={darkMode ? 'text-white' : 'text-gray-900'} className="h-11 origin-left" animated={true} />
             
-            {/* Desktop Nav */}
-            <div className="hidden md:flex items-center space-x-8">
-              <button onClick={() => scrollToSection('services')} className={`text-sm font-medium transition ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-emerald-600'}`}>Services</button>
-              <button onClick={() => scrollToSection('about')} className={`text-sm font-medium transition ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-emerald-600'}`}>About Us</button>
-              <button onClick={() => scrollToSection('how-it-works')} className={`text-sm font-medium transition ${darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-emerald-600'}`}>How it Works</button>
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center gap-4">
+              <button onClick={() => scrollToSection('services')} className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition duration-300 hover:scale-105 ${darkMode ? 'text-gray-200 hover:bg-white/10 hover:text-white' : 'text-gray-700 hover:bg-black/5 hover:text-gray-900'}`}>
+                Services
+              </button>
+              <button onClick={() => scrollToSection('about')} className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition duration-300 hover:scale-105 ${darkMode ? 'text-gray-200 hover:bg-white/10 hover:text-white' : 'text-gray-700 hover:bg-black/5 hover:text-gray-900'}`}>
+                About Us
+              </button>
+              <button onClick={() => scrollToSection('how-it-works')} className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition duration-300 hover:scale-105 ${darkMode ? 'text-gray-200 hover:bg-white/10 hover:text-white' : 'text-gray-700 hover:bg-black/5 hover:text-gray-900'}`}>
+                How it Works
+              </button>
               
-              <button onClick={toggleTheme} className={`p-2 rounded-full transition ${darkMode ? 'bg-white/10 text-yellow-400 hover:bg-white/20' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
-                {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+              {/* Divider */}
+              <div className={`w-px h-5 ${darkMode ? 'bg-white/20' : 'bg-black/10'}`}></div>
+              
+              {/* Theme Toggle */}
+              <button onClick={toggleTheme} className={`p-2 rounded-full transition duration-300 hover:scale-110 ${darkMode ? 'bg-white/10 text-yellow-300 hover:bg-white/15' : 'bg-black/5 text-amber-600 hover:bg-black/10'}`}>
+                {darkMode ? <Sun size={16} /> : <Moon size={16} />}
               </button>
 
+              {/* Partner Button - CTA with intelligent coloring */}
               <button 
                 onClick={() => scrollToSection('partner')} 
-                className={`px-6 py-2.5 rounded-full text-sm font-bold transition transform hover:scale-105 shadow-lg ${
+                className={`px-5 py-2 rounded-full text-xs font-bold tracking-wide transition transform hover:scale-105 shadow-lg duration-300 ${
                   darkMode 
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:shadow-emerald-500/30' 
-                    : 'bg-gray-900 text-white hover:bg-gray-800'
+                    ? 'bg-white text-gray-950 hover:bg-white/90 hover:shadow-white/20' 
+                    : 'bg-gray-950 text-white hover:bg-gray-900 hover:shadow-gray-950/20'
                 }`}
               >
                 Become a Partner
@@ -176,24 +178,33 @@ const ServiGoLanding = () => {
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center gap-4">
-              <button onClick={toggleTheme} className={`p-2 rounded-full transition ${darkMode ? 'bg-gray-800 text-yellow-400' : 'bg-gray-100 text-gray-600'}`}>
+            <div className="md:hidden flex items-center gap-3">
+              <button onClick={toggleTheme} className={`p-2 rounded-full transition ${darkMode ? 'bg-gray-800 text-yellow-400 hover:bg-gray-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
                 {darkMode ? <Sun size={20} /> : <Moon size={20} />}
               </button>
-              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={darkMode ? 'text-white' : 'text-gray-600'}>
+              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={`p-2 rounded-lg transition ${darkMode ? 'bg-gray-800 text-white hover:bg-gray-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Mobile Nav */}
+        {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className={`md:hidden border-t p-4 space-y-4 shadow-lg ${darkMode ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-100'}`}>
-            <button onClick={() => scrollToSection('services')} className={`block w-full text-left font-medium ${darkMode ? 'text-gray-200' : 'text-gray-600'}`}>Services</button>
-            <button onClick={() => scrollToSection('about')} className={`block w-full text-left font-medium ${darkMode ? 'text-gray-200' : 'text-gray-600'}`}>About Us</button>
-            <button onClick={() => scrollToSection('how-it-works')} className={`block w-full text-left font-medium ${darkMode ? 'text-gray-200' : 'text-gray-600'}`}>How it Works</button>
-            <button onClick={() => scrollToSection('partner')} className="block w-full text-left text-emerald-500 font-bold">Become a Partner</button>
+          <div className={`md:hidden border-t backdrop-blur-lg p-4 space-y-3 shadow-lg animation-fadeIn ${darkMode ? 'bg-black/60 border-gray-800' : 'bg-white/60 border-gray-200'}`}>
+            <button onClick={() => { scrollToSection('services'); setIsMenuOpen(false); }} className={`block w-full text-left px-4 py-2.5 rounded-lg font-medium transition ${darkMode ? 'text-gray-200 hover:bg-emerald-500/20 hover:text-emerald-400' : 'text-gray-600 hover:bg-emerald-500/20 hover:text-emerald-600'}`}>
+              Services
+            </button>
+            <button onClick={() => { scrollToSection('about'); setIsMenuOpen(false); }} className={`block w-full text-left px-4 py-2.5 rounded-lg font-medium transition ${darkMode ? 'text-gray-200 hover:bg-emerald-500/20 hover:text-emerald-400' : 'text-gray-600 hover:bg-emerald-500/20 hover:text-emerald-600'}`}>
+              About Us
+            </button>
+            <button onClick={() => { scrollToSection('how-it-works'); setIsMenuOpen(false); }} className={`block w-full text-left px-4 py-2.5 rounded-lg font-medium transition ${darkMode ? 'text-gray-200 hover:bg-emerald-500/20 hover:text-emerald-400' : 'text-gray-600 hover:bg-emerald-500/20 hover:text-emerald-600'}`}>
+              How it Works
+            </button>
+            <div className={`w-full h-px my-2 ${darkMode ? 'bg-gray-700' : 'bg-gray-300'}`}></div>
+            <button onClick={() => { scrollToSection('partner'); setIsMenuOpen(false); }} className="block w-full text-left px-4 py-2.5 rounded-lg text-emerald-500 font-bold hover:text-emerald-400">
+              Become a Partner
+            </button>
           </div>
         )}
       </nav>
@@ -213,7 +224,7 @@ const ServiGoLanding = () => {
           <div className="max-w-3xl">
             <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-6 border ${darkMode ? 'bg-emerald-900/30 text-emerald-400 border-emerald-500/30 backdrop-blur-sm' : 'bg-emerald-100 text-emerald-700 border-emerald-200'}`}>
               <Award size={16} />
-              <span>Premium Managed Services, Not a Marketplace</span>
+              <span>Premium Managed Services</span>
             </div>
             
             <h1 className={`text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight ${darkMode ? 'text-white' : 'text-gray-900'}`}>
@@ -590,8 +601,8 @@ const ServiGoLanding = () => {
           <div className="flex flex-col md:flex-row gap-16 mb-12">
             {/* Left: Logo & Description */}
             <div className="flex-1">
-              <div className="mb-4 h-32">
-                <Logo textClassName={darkMode ? 'text-white' : 'text-gray-900'} className="scale-[2.5] origin-left" />
+              <div className="mb-3">
+                <img src="/servigo-logo.png" alt="ServiGo" className="h-12 w-auto object-contain" />
               </div>
               <p className={`max-w-xs mb-6 ${darkMode ? 'text-gray-500' : 'text-gray-500'}`}>Life Made Easier, Responsibly. The all-in-one platform for your essential household needs.</p>
               <div className="flex gap-4">
