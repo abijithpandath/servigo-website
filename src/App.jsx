@@ -31,6 +31,8 @@ import {
   Facebook
 } from 'lucide-react';
 
+// ServiGo Landing Page - Latest deployment: 2025-12-18
+
 
 // --- LOGO COMPONENT ---
 const Logo = ({ className = "", textClassName = "text-gray-900", animated = false, textSize = "text-4xl md:text-5xl" }) => {
