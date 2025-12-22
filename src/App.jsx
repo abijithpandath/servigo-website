@@ -37,7 +37,7 @@ import {
 // --- LOGO COMPONENT ---
 const Logo = ({ className = "", textClassName = "text-gray-900", animated = false, textSize = "text-4xl md:text-5xl" }) => {
   return (
-    <div className={`flex items-center justify-center h-full ${animated ? 'logo-animated' : ''} ${className}`}>
+    <div className={`flex items-center justify-center ${animated ? 'logo-animated' : ''} ${className}`}>
       <img
         src="/servigo-logo.png"
         alt="ServiGo"
@@ -144,7 +144,7 @@ const ServiGoLanding = () => {
           <div className="flex justify-between items-center w-full h-full">
             
             {/* Logo Section */}
-            <Logo textClassName={darkMode ? 'text-white' : 'text-gray-900'} className="h-11 origin-left" animated={true} />
+            <Logo textClassName={darkMode ? 'text-white' : 'text-gray-900'} className="h-10" animated={true} />
             
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center gap-4">
